@@ -1,3 +1,3 @@
-# Hello World
+# Hello LoRa
 
-A simple app that greets you from the console.
+A simple LoRaWAN Class-A app.
