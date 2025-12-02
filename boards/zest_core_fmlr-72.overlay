@@ -1,0 +1,32 @@
+/*
+* Copyright (c) 2025 CATIE
+*
+* SPDX-License-Identifier: Apache-2.0
+*/
+
+&lora {
+	power-amplifier-output = "pa-boost";
+};
+
+&flash0 {
+	partitions {
+		compatible = "fixed-partitions";
+		#address-cells = <1>;
+		#size-cells = <1>;
+
+		/* Set 2KB of storage at the end of 128KB flash */
+		storage_partition: partition@1f800 {
+			label = "storage";
+			reg = <0x0001f800 DT_SIZE_K(2)>;
+		};
+	};
+};
+
+&sixtron_i2c {
+	status = "okay";
+	bme280: bme280@76 {
+		compatible = "bosch,bme280";
+		reg = <0x76>;
+		status = "okay";
+	};
+};
